@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from './components/Header.jsx'
 import AddStudentForm from './components/AddStudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
@@ -11,7 +11,9 @@ const startingStudents = [
 
 function App() {
   const [students, setStudents] = useState(startingStudents)
- 
+  useEffect(() => {
+    localStorage.setItem('students', JSON.stringify(students))
+  }, [students])
 
   function handleAdd(name, grade) {
     setStudents([...students, { id: Date.now(), name, grade }])
@@ -20,7 +22,7 @@ function App() {
   function handleDelete(id) {
     setStudents(students.filter((s) => s.id !== id))
   }
- 
+
   const count = students.length
   let average = 0
   if (count > 0) {
@@ -32,7 +34,7 @@ function App() {
       <main className="mx-auto max-w-xl px-6 py-10">
         <Header count={count} average={average} />
         <AddStudentForm onAdd={handleAdd} />
-       <StudentList students={students} onDelete={handleDelete} />
+        <StudentList students={students} onDelete={handleDelete} />
       </main>
     </div>
   )
