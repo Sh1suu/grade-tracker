@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function AddStudentForm({ onAdd }) {
   const [form, setForm] = useState({ name: '', grade: '' })
@@ -6,6 +6,13 @@ function AddStudentForm({ onAdd }) {
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
+
+   useEffect(() => {
+    setTimeout(() => {
+      localStorage.setItem('draft', JSON.stringify(form))
+      console.log('draft saved:', form.name)
+    }, 1000)
+  }, [form])
 
   function handleSubmit(e) {
     e.preventDefault()
