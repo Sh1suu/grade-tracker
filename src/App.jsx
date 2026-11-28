@@ -18,11 +18,17 @@ function App() {
   })
 
   const [search, setSearch] = useState('')
-  const [highlight, setHighlight] = useState(false)
+  const [highlight, setHighlight] = useState(
+  () => localStorage.getItem('highlight') === 'true'
+)
 
   useEffect(() => {
     localStorage.setItem('students', JSON.stringify(students))
   }, [students])
+
+  useEffect(() => {
+  localStorage.setItem('highlight', String(highlight))
+}, [highlight])
 
   function handleAdd(name, grade) {
     setStudents([...students, { id: Date.now(), name, grade }])
