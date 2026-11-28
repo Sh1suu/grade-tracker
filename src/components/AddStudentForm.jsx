@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
 
 function AddStudentForm({ onAdd }) {
-    const [form, setForm] = useState({ name: '', grade: '' })
+    const [form, setForm] = useState(() => {
+    const saved = localStorage.getItem('draft')
+    if (saved) return JSON.parse(saved)
+    return { name: '', grade: '' }
+})
     const nameRef = useRef(null)
 
     function handleChange(e) {
